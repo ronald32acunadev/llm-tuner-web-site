@@ -14,7 +14,7 @@ The "Project Context" section of `AGENTS.md` describes a generic setup template,
 
 Marketing and documentation site for the [`llm-tuner`](https://github.com/ronald32acunadev/llmtuner) npm package. It is a standalone Blazor WebAssembly app (.NET 10, `Microsoft.NET.Sdk.BlazorWebAssembly`) with no backend, no API calls, and no test project. Everything ships as static assets to Firebase Hosting.
 
-The site describes the CLI and desktop app of a different repository (checked out at `../../Desktop/llmtuner`). Flags, defaults, profiles, and the version pill in `Layout/MainLayout.razor` are hand-copied from it; nothing here is generated, so check that repository when content accuracy matters. When it changes, use the project skill `sync-llmtuner` (`.claude/skills/sync-llmtuner/`) instead of editing by hand; it also recaptures the showcase screenshots in `wwwroot/screenshots/`.
+The site describes the CLI and desktop app of a different repository (checked out at `../../DeskStop/llmtuner`). Flags, defaults, profiles, and the version pill in `Layout/MainLayout.razor` are hand-copied from it; nothing here is generated, so check that repository when content accuracy matters. When it changes, use the project skill `sync-llmtuner` (`.claude/skills/sync-llmtuner/`) instead of editing by hand; it also recaptures the showcase screenshots in `wwwroot/screenshots/`.
 
 ## Commands
 

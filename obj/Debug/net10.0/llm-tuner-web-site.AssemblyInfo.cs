@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("llm-tuner-web-site")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b850e65a43fe416246f2a38ea06865e65e634984")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3807a5b5f66cf7354b6477e57ba41f63a1c921d7")]
 [assembly: System.Reflection.AssemblyProductAttribute("llm-tuner-web-site")]
 [assembly: System.Reflection.AssemblyTitleAttribute("llm-tuner-web-site")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

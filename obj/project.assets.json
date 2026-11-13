@@ -2124,11 +2124,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/run/media/pumba/Proyects/Proyects/Web/llm-tuner-web-site/llm-tuner-web-site.csproj",
+      "projectUniqueName": "/run/media/pumba/Proyects/Personal/Web/llm-tuner-web-site/llm-tuner-web-site.csproj",
       "projectName": "llm-tuner-web-site",
-      "projectPath": "/run/media/pumba/Proyects/Proyects/Web/llm-tuner-web-site/llm-tuner-web-site.csproj",
+      "projectPath": "/run/media/pumba/Proyects/Personal/Web/llm-tuner-web-site/llm-tuner-web-site.csproj",
       "packagesPath": "/home/pumba/.nuget/packages/",
-      "outputPath": "/run/media/pumba/Proyects/Proyects/Web/llm-tuner-web-site/obj/",
+      "outputPath": "/run/media/pumba/Proyects/Personal/Web/llm-tuner-web-site/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/pumba/.nuget/NuGet/NuGet.Config"
