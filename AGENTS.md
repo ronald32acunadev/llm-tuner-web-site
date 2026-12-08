@@ -15,6 +15,7 @@ Use the .NET 10 SDK and run these commands from the repository root:
 - `Pages/` contains routed views, `Components/` contains reusable Razor components, and `Layout/` contains the shared layout. `App.razor` configures routing; `Program.cs` registers services.
 - `Services/DocumentationDataService.cs` holds bilingual documentation content; `Models/SiteModels.cs` defines its data models.
 - `wwwroot/` holds CSS, browser interop, and screenshots. Feature acceptance criteria live under `docs/userstories/`.
+- `.agents/skills/sync-llmtuner/SKILL.md` defines the project skill for syncing bilingual site content, version metadata, and screenshots with the `llm-tuner` source repository (`../../DeskTop/llmtuner`).
 
 ## Coding Style
 

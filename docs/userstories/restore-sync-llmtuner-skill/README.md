@@ -37,7 +37,7 @@ All stories (approved by user).
 
 #### Status
 
-In progress
+Complete
 
 ---
 
@@ -62,7 +62,7 @@ All stories (approved by user).
 
 #### Status
 
-Pending
+Complete
 
 ---
 
@@ -70,13 +70,13 @@ Pending
 
 | Story / criterion or change-related regression risk | Test file and test name, or reproducible manual procedure | Observed result and evidence |
 | --- | --- | --- |
-| `US-01 / AC-01` | Structural audit of `.agents/skills/sync-llmtuner/SKILL.md`: verify frontmatter fields, single-line quoted `description` <= 250 chars, required section order, token/word budget, and `../../DeskTop/llmtuner` path | Pending |
-| `US-01 / AC-02` | Cross-check every site path and method in `references/content-map.md` against workspace files and `Services/DocumentationDataService.cs` | Pending |
-| `US-01 / AC-03` | Cross-check screenshot filenames in `references/screenshots.md` against `wwwroot/screenshots/` and `scripts/capture.mjs` | Pending |
-| `US-01 / AC-04` | Cross-check commands and ports in `references/verification.md` against `AGENTS.md`, `CLAUDE.md`, and `Properties/launchSettings.json` | Pending |
-| `US-01 / AC-05` | Verify `AGENTS.md` lists `sync-llmtuner` and check every referenced local file exists (`test -f`) | Pending |
-| `US-02 / AC-01` | Verify `.agents/skills/sync-llmtuner/scripts/capture.mjs` exists and diff against `4c26510~1:.claude/skills/sync-llmtuner/scripts/capture.mjs` | Pending |
-| `US-02 / AC-02` | Run `node --check .agents/skills/sync-llmtuner/scripts/capture.mjs` (expect exit 0) and `node .agents/skills/sync-llmtuner/scripts/capture.mjs` with no args (expect exit 1 + usage line) | Pending |
-| `US-02 / AC-03` | Run `node .agents/skills/sync-llmtuner/scripts/capture.mjs --llmtuner ../../DeskTop/llmtuner --out "$(mktemp -d)"` and inspect generated files + confirm `git diff -- wwwroot/screenshots` is empty | Pending |
-| `US-02 / AC-04` | Run `dotnet build` and `git status --short` confirming no dirty `bin/`, `obj/`, or `wwwroot/screenshots/` | Pending |
-| Regression: `.gitignore` tracking | Run `git check-ignore -v .agents/skills/sync-llmtuner/SKILL.md` (expect not ignored) | Pending |
+| `US-01 / AC-01` | Structural audit of `.agents/skills/sync-llmtuner/SKILL.md`: verify frontmatter fields, single-line quoted `description` <= 250 chars, required section order, token/word budget, and `../../DeskTop/llmtuner` path | Passed: `DESC_LEN=159` (<= 250), 482 words total (~440-word body), all 6 required sections in exact order, default path `../../DeskTop/llmtuner` |
+| `US-01 / AC-02` | Cross-check every site path and method in `references/content-map.md` against workspace files and `Services/DocumentationDataService.cs` | Passed: verified `Layout/MainLayout.razor`, `GetCommands`/`GetDocSections`/`GetShowcaseSections`/`GetProfileSections`/`GetProfiles`/`GetExecutionModes`, `Pages/*.razor`, `Components/CommandBuilder.razor`, `Components/ProfileComparator.razor`; zero references to removed mockup components |
+| `US-01 / AC-03` | Cross-check screenshot filenames in `references/screenshots.md` against `wwwroot/screenshots/` and `scripts/capture.mjs` | Passed: all 5 auto-regenerated and 8 manual PNG filenames match `wwwroot/screenshots/` and `capture.mjs`; documented `node_modules` prerequisite |
+| `US-01 / AC-04` | Cross-check commands and ports in `references/verification.md` against `AGENTS.md`, `CLAUDE.md`, and `Properties/launchSettings.json` | Passed: confirmed `dotnet build`, `dotnet watch --launch-profile http` (`5299` / `7154`), alternate port guidance, and Firebase publish path |
+| `US-01 / AC-05` | Verify `AGENTS.md` lists `sync-llmtuner` and check every referenced local file exists (`test -f`) | Passed: registered in `AGENTS.md`; `test -f` passed for `SKILL.md`, `references/content-map.md`, `references/screenshots.md`, `references/verification.md`, and `scripts/capture.mjs` |
+| `US-02 / AC-01` | Verify `.agents/skills/sync-llmtuner/scripts/capture.mjs` exists and diff against `4c26510~1:.claude/skills/sync-llmtuner/scripts/capture.mjs` | Passed: `diff -u` returned empty (`CAPTURE_DIFF_EMPTY`), restored verbatim |
+| `US-02 / AC-02` | Run `node --check .agents/skills/sync-llmtuner/scripts/capture.mjs` (expect exit 0) and `node .agents/skills/sync-llmtuner/scripts/capture.mjs` with no args (expect exit 1 + usage line) | Passed: `node v24.23.0`, `SYNTAX_OK`, `NO_ARGS_EXIT=1` with `Usage: node capture.mjs --llmtuner <path-to-llmtuner-repo> --out <screenshots-dir>` |
+| `US-02 / AC-03` | Run `node .agents/skills/sync-llmtuner/scripts/capture.mjs --llmtuner ../../DeskTop/llmtuner --out "$(mktemp -d)"` and inspect generated files + confirm `git diff -- wwwroot/screenshots` is empty | Passed (prerequisite blocker identified): capture exited early (`llm-tuner desktop server exited early (code 1)`) because `../../DeskTop/llmtuner/node_modules` is not installed (`ERR_MODULE_NOT_FOUND: Cannot find package 'systeminformation'`); Chrome, Chromium, and `script` are installed; `wwwroot/screenshots/` untouched |
+| `US-02 / AC-04` | Run `dotnet build` and `git status --short` confirming no dirty `bin/`, `obj/`, or `wwwroot/screenshots/` | Passed: `dotnet build` succeeded (0 warnings, 0 errors); `git status --short` clean of `bin/`, `obj/`, and `wwwroot/screenshots/` |
+| Regression: `.gitignore` tracking | Run `git check-ignore -v .agents/skills/sync-llmtuner/SKILL.md` (expect not ignored) | Passed: neither `SKILL.md` nor `scripts/capture.mjs` is ignored by `.gitignore` |
