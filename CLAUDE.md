@@ -25,7 +25,7 @@ dotnet publish -c Release       # production build into bin/Release/net10.0/publ
 firebase deploy --only hosting  # deploys the publish output (project llm-tuner-b9184)
 ```
 
-For the in-app browser preview, `.claude/launch.json` defines the `site` configuration (`dotnet run --launch-profile http`, port 5299).
+For the in-app browser preview, `.claude/launch.json` defines the `site` configuration (`dotnet run --launch-profile http`, port 5299) and `site-alt` (port 5310, no launch profile) for when 5299 is already taken.
 
 `firebase.json` points `hosting.public` at `bin/Release/net10.0/publish/wwwroot`, so publish with the default output path; `-o dist` produces a build Firebase will not pick up. All routes are rewritten to `/index.html` for client-side routing.
 
@@ -46,7 +46,7 @@ Pages follow one lifecycle: inject `DocumentationDataService`, subscribe to `OnL
 
 ### Routing and layout
 
-Each section is its own routed page under `Pages/` (`/`, `/what`, `/showcase`, `/commands`, `/profiles`, `/architecture`). `Home.razor` answers both `/` and `/overview`. `App.razor` sets `MainLayout` as the default layout and `Pages/NotFound.razor` as the not-found page. Adding a page also means adding its `NavLink` (with both labels) in `Layout/MainLayout.razor`.
+Each section is its own routed page under `Pages/` (`/`, `/what`, `/showcase`, `/commands`, `/profiles`, `/architecture`). `Home.razor` answers both `/` and `/overview`. `App.razor` sets `MainLayout` as the default layout and `Pages/NotFound.razor` (route `/not-found`) as the not-found page. Adding a page also means adding its `NavLink` (with both labels) in `Layout/MainLayout.razor`.
 
 `/commands`, `/showcase`, and `/profiles` are documentation pages rendered by `Components/DocsLayout.razor`: a sidebar of groups and one section per topic, from `GetDocSections()`, `GetShowcaseSections()`, and `GetProfileSections()` (`DocSection`, `DocExample`, `DocOption`, `DocGroup` in `Models/SiteModels.cs`). Change content in those methods, not in page markup. A page passes its groups, its route (used for anchors such as `commands#cli-load`), and an optional `SectionFooter` to append a component to one section (the command builder, the profile comparison table). Layout classes (`docs-*`) live in `wwwroot/css/site.css`.
 
