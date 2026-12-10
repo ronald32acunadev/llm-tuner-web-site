@@ -2,7 +2,7 @@
 
 Sync `llm-tuner-web-site` from `v0.6.0` to the published `llm-tuner` `v0.6.1` release (`npm view llm-tuner version` → `0.6.1`), updating bilingual English/Spanish documentation, version metadata, automated screenshots, and showcase entries.
 
-- **Status**: In progress (approved 2026-12-08)
+- **Status**: Complete (2026-12-08)
 - **Execution mode**: All stories (approved 2026-12-08)
 - **Branching & commits note**: Under `/pumba-projectsetup`, approval creates `feature/sync-llmtuner-0-6-1` and commits this backlog first; under `/sync-llmtuner`, commits/deploys are skipped unless asked. No push or deploy will run without explicit instruction.
 - **Verification rule note**: This repository's `AGENTS.md` specifies no automated test project and requires `dotnet build` plus browser smoke checks in both languages (taking precedence over the central automated-test requirement for code stories).
@@ -48,17 +48,17 @@ As a `llm-tuner` user browsing the website in English or Spanish, I want the sit
 
 **Dependencies**: None.
 
-**Status**: in progress
+**Status**: complete
 
 ### Verification Mapping (US-01)
 
 | Story / criterion or regression risk | Test file / reproducible check procedure | Observed result and evidence |
 | --- | --- | --- |
-| `US-01 / AC-01` | Inspect `Layout/MainLayout.razor`, `Services/DocumentationDataService.cs`, `README.md`, `README.es.md`; verify navbar pill on `/` in browser | Pending |
-| `US-01 / AC-02` | Verify `/ps`, `/unload [model]`, `/engines`, `--path <dir>` on `/commands` in EN and ES against `src/cli/commands/*.js` | Pending |
-| `US-01 / AC-03` | Verify `Desktop` and `Remote server` groups on `/commands` in EN and ES; check verbatim i18n labels against `src/i18n/{en,es}.js` | Pending |
-| `US-01 / AC-04` | Verify `/what` and `/architecture` in EN and ES for engine management, remote 403 boundary, and Ollama `OLLAMA_MODELS` authorization | Pending |
-| `US-01 / AC-05` + SPA/builder regression | Run `dotnet build` (0 errors); smoke-test `/`, `/what`, `/commands` (including `CommandBuilder` and direct reload), `/architecture` in EN/ES | Pending |
+| `US-01 / AC-01` | Inspect `Layout/MainLayout.razor`, `Services/DocumentationDataService.cs`, `README.md`, `README.es.md`; verify navbar pill on `/` in browser | Passed — navbar pill renders `v0.6.1`, `--version / -v` shows `0.6.1`, `README.md` and `README.es.md` badges/text updated to `v0.6.1` |
+| `US-01 / AC-02` | Verify `/ps`, `/unload [model]`, `/engines`, `--path <dir>` on `/commands` in EN and ES against `src/cli/commands/*.js` | Passed — all 3 commands and `--path <dir>` render in `/commands` CLI group and Options reference in EN and ES |
+| `US-01 / AC-03` | Verify `Desktop` and `Remote server` groups on `/commands` in EN and ES; check verbatim i18n labels against `src/i18n/{en,es}.js` | Passed — `Engine management` / `Gestión de motores`, rail tabs (`Tuner`, `Ollama`, `LM Studio`), verbatim EN/ES labels, 5s polling, sudo elevation, and remote 403 boundaries verified on `/commands` |
+| `US-01 / AC-04` | Verify `/what` and `/architecture` in EN and ES for engine management, remote 403 boundary, and Ollama `OLLAMA_MODELS` authorization | Passed — Pillars 4 & 6 on `/what` and `Active Server Context`, `Server Mode Security`, `Ollama Service Authorization` cards on `/architecture` verified in EN and ES |
+| `US-01 / AC-05` + SPA/builder regression | Run `dotnet build` (0 errors); smoke-test `/`, `/what`, `/commands` (including `CommandBuilder` and direct reload), `/architecture` in EN/ES | Passed — `dotnet build` exited 0 (0 warnings, 0 errors); direct reload on `/commands` returned HTTP 200; `CommandBuilder` generated valid command and copied cleanly (`Copied!`); 0 console errors |
 
 ---
 
@@ -78,13 +78,13 @@ As a `llm-tuner` user exploring `/showcase`, I want regenerated dark-theme scree
 
 **Dependencies**: `US-01`.
 
-**Status**: pending
+**Status**: complete
 
 ### Verification Mapping (US-02)
 
 | Story / criterion or regression risk | Test file / reproducible check procedure | Observed result and evidence |
 | --- | --- | --- |
-| `US-02 / AC-01` | Run `node .agents/skills/sync-llmtuner/scripts/capture.mjs --llmtuner ../../DeskTop/llmtuner --out wwwroot/screenshots` and confirm exit code `0` and 7 captured files | Pending |
-| `US-02 / AC-02` | Inspect all 7 generated PNGs with `read_file` against dark-theme, English, path-masking, and visual-integrity checklist | Pending |
-| `US-02 / AC-03` | Inspect `GetShowcaseSections()` in `Services/DocumentationDataService.cs`, `references/screenshots.md`, `README.md`, `README.es.md` | Pending |
-| `US-02 / AC-04` + existing screenshot regression | Run `dotnet build`; open `/showcase` in EN and ES (with direct reload) and verify all 15 images report `naturalWidth > 0` and 0 console errors | Pending |
+| `US-02 / AC-01` | Run `node .agents/skills/sync-llmtuner/scripts/capture.mjs --llmtuner ../../DeskTop/llmtuner --out wwwroot/screenshots` and confirm exit code `0` and 7 captured files | Passed — exited 0 in 23s and published all 7 PNGs (`01-engine-selection.png`, `06-mcp-modal.png`, `07-engine-management.png`, `cli-01-menu.png`, `cli-05-help.png`, `cli-06-mcp.png`, `cli-07-engines.png`) |
+| `US-02 / AC-02` | Inspect all 7 generated PNGs with `read_file` against dark-theme, English, path-masking, and visual-integrity checklist | Passed — all 7 PNGs inspected via `read_file`: dark theme, English, `~/.config` path masking (no `/tmp/...` leaks), unclipped UI/modals; synced `desktop-engine` caption to match regenerated `01-engine-selection.png` (76.5 GB RAM, both LM Studio & Ollama installed) |
+| `US-02 / AC-03` | Inspect `GetShowcaseSections()` in `Services/DocumentationDataService.cs`, `references/screenshots.md`, `README.md`, `README.es.md` | Passed — `cli-engines` and `desktop-engines` added, `cli-menu` / `cli-help` / `desktop-engine` / manual delta notes updated, screenshot counts updated to 15 (8 CLI, 7 desktop) |
+| `US-02 / AC-04` + existing screenshot regression | Run `dotnet build`; open `/showcase` in EN and ES (with direct reload) and verify all 15 images report `naturalWidth > 0` and 0 console errors | Passed — `dotnet build` exited 0 (0 warnings, 0 errors); direct reload on `/showcase` returned HTTP 200; all 15/15 showcase images loaded cleanly in both EN and ES with 0 console errors and 0 failed requests |

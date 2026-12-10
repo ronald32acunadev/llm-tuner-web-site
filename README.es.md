@@ -6,13 +6,13 @@
 
 **Sitio web bilingüe en Blazor WebAssembly de documentación y muestrario para `llm-tuner`.**
 
-[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-00e5ff)](llm-tuner-web-site.csproj) [![Blazor WebAssembly](https://img.shields.io/badge/Blazor-WebAssembly-0f1722)](llm-tuner-web-site.csproj) [![Docs: v0.6.0](https://img.shields.io/badge/Docs-v0.6.0-00e5ff)](Layout/MainLayout.razor) [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-0f1722)](LICENSE)
+[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-00e5ff)](llm-tuner-web-site.csproj) [![Blazor WebAssembly](https://img.shields.io/badge/Blazor-WebAssembly-0f1722)](llm-tuner-web-site.csproj) [![Docs: v0.6.1](https://img.shields.io/badge/Docs-v0.6.1-00e5ff)](Layout/MainLayout.razor) [![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-0f1722)](LICENSE)
 
 [English](README.md) · [Español](README.es.md)
 
 </div>
 
-`llm-tuner-web-site` es la aplicación web estática de documentación y muestrario para la CLI y la aplicación de escritorio de [`llm-tuner`](https://github.com/ronald32acunadev/llmtuner) (documentando actualmente `v0.6.0`). Ofrece a usuarios de LLMs locales una referencia rápida sin backend con cambio de idioma inglés/español en vivo, generador interactivo de comandos CLI, comparador de perfiles de carga, guía de servidor remoto y recorridos pantalla por pantalla desplegados en Firebase Hosting.
+`llm-tuner-web-site` es la aplicación web estática de documentación y muestrario para la CLI y la aplicación de escritorio de [`llm-tuner`](https://github.com/ronald32acunadev/llmtuner) (documentando actualmente `v0.6.1`). Ofrece a usuarios de LLMs locales una referencia rápida sin backend con cambio de idioma inglés/español en vivo, generador interactivo de comandos CLI, comparador de perfiles de carga, guía de servidor remoto y recorridos pantalla por pantalla desplegados en Firebase Hosting.
 
 ## Tabla de Contenidos
 
@@ -64,7 +64,7 @@ llm-tuner-web-site/
 ├── .firebaserc                        # Alias por defecto del proyecto Firebase (llm-tuner-b9184)
 ├── LICENSE                            # Licencia MIT
 ├── Layout/
-│   └── MainLayout.razor               # Barra superior fija (insignia v0.6.0, selector EN/ES) y pie
+│   └── MainLayout.razor               # Barra superior fija (insignia v0.6.1, selector EN/ES) y pie
 ├── Models/
 │   └── SiteModels.cs                  # Modelos para comandos, perfiles, modos y secciones de docs
 ├── Pages/
@@ -95,7 +95,7 @@ llm-tuner-web-site/
     ├── icon.png                       # Logo y favicon de la aplicación (PNG 512x512)
     ├── css/                           # Tokens de diseño (site.css) y estilos de componentes (app.css)
     ├── js/site.js                     # Helpers de interoperabilidad window.llmTuner
-    └── screenshots/                   # 13 capturas reales: 7 de CLI y 6 de escritorio
+    └── screenshots/                   # 15 capturas reales: 8 de CLI y 7 de escritorio
 ```
 
 ## Requisitos Previos
@@ -134,8 +134,8 @@ dotnet watch --launch-profile http
 | :--- | :--- | :--- |
 | `/`, `/overview` | [`Pages/Home.razor`](Pages/Home.razor) | Portada, pestañas de instalación (`npm`, `npx`, `git clone`), tarjetas de telemetría y directorio de módulos |
 | `/what` | [`Pages/WhatIsIt.razor`](Pages/WhatIsIt.razor) | Diez pilares técnicos sobre sintonización determinista, topología multi-GPU, integración MCP y modo servidor remoto |
-| `/showcase` | [`Pages/Showcase.razor`](Pages/Showcase.razor) | Recorrido pantalla por pantalla con 13 capturas reales (7 de CLI y 6 de escritorio) en `wwwroot/screenshots/` |
-| `/commands` | [`Pages/Commands.razor`](Pages/Commands.razor) | Referencia completa de slash commands (`/load`, `/chat`, `/mcp`, `/presets`, `/serve`, `/settings`, `/help`), flujos de escritorio, guía de servidor remoto y generador interactivo de comandos |
+| `/showcase` | [`Pages/Showcase.razor`](Pages/Showcase.razor) | Recorrido pantalla por pantalla con 15 capturas reales (8 de CLI y 7 de escritorio) en `wwwroot/screenshots/` |
+| `/commands` | [`Pages/Commands.razor`](Pages/Commands.razor) | Referencia completa de slash commands (`/load`, `/ps`, `/unload`, `/engines`, `/chat`, `/mcp`, `/presets`, `/serve`, `/settings`, `/help`), flujos de escritorio y gestión de motores, guía de servidor remoto y generador interactivo de comandos |
 | `/profiles` | [`Pages/Profiles.razor`](Pages/Profiles.razor) | Análisis de los perfiles `speed`, `balanced` y `quality` junto con el componente `ProfileComparator` |
 | `/architecture` | [`Pages/Architecture.razor`](Pages/Architecture.razor) | Rutas de configuración y presets por SO (`LLM_TUNER_CONFIG_DIR`), cálculo GGUF/VRAM, topología PCIe, huella de hardware y seguridad del servidor remoto |
 | `/not-found` | [`Pages/NotFound.razor`](Pages/NotFound.razor) | Página de respaldo renderizada por [`App.razor`](App.razor) para rutas desconocidas |

@@ -80,8 +80,8 @@
             </div>
             <p style="color:var(--color-text);font-size:0.9rem;line-height:1.5;margin:0;">
                 @(DocData.CurrentLanguage == "es"
-                    ? "Detección automática e instalación oficial (winget, brew o script) si el motor no se encuentra en el sistema."
-                    : "Auto-detection plus official installer routines (winget, Homebrew, curl scripts) if missing.")
+                    ? "Detección automática e instalación oficial (winget, Homebrew o script) si falta el motor, además de inspección de VRAM en vivo (/ps), expulsión de modelos (/unload) y gestión de rutas de almacenamiento (/engines)."
+                    : "Auto-detection, official installers (winget, Homebrew, curl scripts) if missing, plus live VRAM inspection (/ps), model unloading (/unload), and engine storage path management (/engines).")
             </p>
         </div>
 
@@ -114,8 +114,8 @@
             </div>
             <p style="color:var(--color-text);font-size:0.9rem;line-height:1.5;margin:0;">
                 @(DocData.CurrentLanguage == "es"
-                    ? "Disponible como menú de terminal con slash commands (/load, /chat, /mcp, /presets, /settings), comando headless para scripts y app gráfica en Electron con las mismas capacidades."
-                    : "Available as a terminal menu with slash commands (/load, /chat, /mcp, /presets, /settings), scriptable headless CLI, and native Electron GUI with the same capabilities.")
+                    ? "Disponible como menú de terminal con slash commands (/load, /ps, /unload, /engines, /chat, /mcp, /presets, /serve, /settings), CLI headless para scripts y app de escritorio en Electron con pestañas dedicadas de Tuner, Ollama y LM Studio."
+                    : "Available as a terminal menu with slash commands (/load, /ps, /unload, /engines, /chat, /mcp, /presets, /serve, /settings), scriptable headless CLI, and Electron desktop app with dedicated Tuner, Ollama, and LM Studio management tabs.")
             </p>
         </div>
 

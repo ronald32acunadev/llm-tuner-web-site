@@ -370,6 +370,13 @@ async function main() {
     await sleep(800);
     await screenshot(cdp, path.join(staging, '01-engine-selection.png'), desktop);
 
+    await evaluate(cdp, "document.querySelector('#primary-nav .nav-tab[data-tab=\"lmstudio\"]').click()");
+    await waitFor(cdp, "document.querySelector('#view-lmstudio') && !document.querySelector('#view-lmstudio').hidden && document.querySelector('#view-lmstudio #storage-form') !== null");
+    await sleep(800);
+    await screenshot(cdp, path.join(staging, '07-engine-management.png'), desktop);
+
+    await evaluate(cdp, "document.querySelector('#primary-nav .nav-tab[data-tab=\"tuner\"]').click()");
+    await waitFor(cdp, "!document.querySelector('#view-tuner').hidden && document.querySelector('.mcp-btn') !== null");
     await evaluate(cdp, "document.querySelector('.mcp-btn').click()");
     await waitFor(cdp, `(() => {
       const m = document.querySelector('#mcp-modal');
@@ -383,11 +390,12 @@ async function main() {
       { file: 'cli-01-menu.png', args: [], interruptAfterMs: 4000, expect: 'Select a command' },
       { file: 'cli-05-help.png', args: ['--help'], expect: 'Usage: llm-tuner' },
       { file: 'cli-06-mcp.png', args: ['/mcp'], interruptAfterMs: 6000, expect: 'MCP server' },
+      { file: 'cli-07-engines.png', args: ['/engines'], expect: 'Storage path for' },
     ];
     for (const capture of cliCaptures) {
       const raw = await runTerminal(llmtuner, capture.args, childEnv, capture);
       // Show the standard Linux config path instead of the isolated temp dir.
-      const html = terminalDocument(ansiToHtml(raw.replaceAll(childEnv.XDG_CONFIG_HOME, '~/.config')));
+      const html = terminalDocument(ansiToHtml(raw.replaceAll(childEnv.XDG_CONFIG_HOME, '~/.config').replaceAll(os.homedir(), '~')));
       await setViewport(cdp, 760, 400, 2);
       await cdp.send('Page.navigate', { url: 'about:blank' });
       await sleep(300);

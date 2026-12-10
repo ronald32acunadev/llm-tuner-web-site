@@ -118,8 +118,8 @@
             </div>
             <p style="color:var(--color-text);font-size:0.88rem;line-height:1.5;margin:0;">
                 @(DocData.CurrentLanguage == "es"
-                    ? "Al elegir un servidor remoto, el hardware, los modelos, la planificación, los presets, la carga, el chat y el progreso pasan a ese servidor. La configuración del cliente, las actualizaciones y la configuración de agentes siguen siendo locales. Desde otra computadora se usa la IP de red del servidor, no 0.0.0.0 ni localhost."
-                    : "Selecting a remote server switches hardware, models, planning, presets, loading, chat, and job progress to that server. Client settings, updates, and agent configuration stay local. From another computer, use the server's LAN address, not 0.0.0.0 or localhost.")
+                    ? "Al elegir un servidor remoto, el hardware, los modelos, el estado y la VRAM de los motores, la carga rápida/expulsión, la planificación, los presets, la carga, el chat y el progreso pasan a ese servidor. La configuración del cliente, las actualizaciones y la configuración de agentes siguen siendo locales. Desde otra computadora se usa la IP de red del servidor, no 0.0.0.0 ni localhost."
+                    : "Selecting a remote server switches hardware, models, engine status/VRAM, quick load/unload, planning, presets, loading, chat, and job progress to that server. Client settings, updates, and agent configuration stay local. From another computer, use the server's LAN address, not 0.0.0.0 or localhost.")
             </p>
         </div>
 
@@ -134,8 +134,8 @@
             </div>
             <p style="color:var(--color-text);font-size:0.88rem;line-height:1.5;margin:0;">
                 @(DocData.CurrentLanguage == "es"
-                    ? "Cada petición remota requiere Authorization: Bearer <token>, verificado en tiempo constante. Las respuestas remotas ocultan datos que identifican al equipo (distro, CPU, buses PCI, UUID de GPU) y /api/install y /api/models/download quedan bloqueados (403). El servidor usa HTTP: el token no cifra el tráfico, así que úsalo en una red local de confianza."
-                    : "Every remote request requires Authorization: Bearer <token>, verified in constant time. Remote responses strip host-identifying details (distro, CPU, PCI buses, GPU UUIDs), and /api/install and /api/models/download are blocked (403). The server uses HTTP: the token does not encrypt traffic, so use it on a trusted LAN.")
+                    ? "Cada petición remota requiere Authorization: Bearer <token>, verificado en tiempo constante. Las respuestas remotas ocultan datos que identifican al equipo (distro, CPU, buses PCI, UUID de GPU), y los endpoints destructivos o a nivel de host (/api/install, /api/models/download, DELETE /api/engines/:id/models, POST /api/engines/:id/storage) quedan bloqueados (403). El servidor usa HTTP: el token no cifra el tráfico, así que úsalo en una red local de confianza."
+                    : "Every remote request requires Authorization: Bearer <token>, verified in constant time. Remote responses strip host-identifying details (distro, CPU, PCI buses, GPU UUIDs), and destructive or host-level endpoints (/api/install, /api/models/download, DELETE /api/engines/:id/models, POST /api/engines/:id/storage) are blocked (403). The server uses HTTP: the token does not encrypt traffic, so use it on a trusted LAN.")
             </p>
         </div>
 
@@ -150,8 +150,8 @@
             </div>
             <p style="color:var(--color-text);font-size:0.88rem;line-height:1.5;margin:0;">
                 @(DocData.CurrentLanguage == "es"
-                    ? "En Linux, cambiar las variables del servicio de Ollama (OLLAMA_KV_CACHE_TYPE, OLLAMA_FLASH_ATTENTION) puede pedir autorización de administrador (sudo o pkexec). Si la configuración ya está al día, el servicio no se reinicia, y el modo --json nunca pide contraseña."
-                    : "On Linux, changing Ollama service variables (OLLAMA_KV_CACHE_TYPE, OLLAMA_FLASH_ATTENTION) may ask for administrator authorization (sudo or pkexec). If settings are already current, the service is not restarted, and --json mode never asks for a password.")
+                    ? "En Linux, cambiar las variables del servicio de Ollama (OLLAMA_KV_CACHE_TYPE, OLLAMA_FLASH_ATTENTION) o la ruta de almacenamiento de modelos (OLLAMA_MODELS en /etc/systemd/system/ollama.service.d/models.conf) puede pedir autorización de administrador (sudo o pkexec) en la CLI o en la app de escritorio para actualizar systemd y reiniciar el servicio. Si la configuración ya está al día, el servicio no se reinicia, y el modo --json o no interactivo nunca pide contraseña."
+                    : "On Linux, changing Ollama service variables (OLLAMA_KV_CACHE_TYPE, OLLAMA_FLASH_ATTENTION) or model storage paths (OLLAMA_MODELS in /etc/systemd/system/ollama.service.d/models.conf) may ask for administrator authorization (sudo or pkexec) in the CLI or Desktop UI to update systemd and restart the service. If settings are already current, the service is not restarted, and --json or non-interactive mode never asks for a password.")
             </p>
         </div>
     </div>

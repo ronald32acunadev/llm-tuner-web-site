@@ -6,13 +6,13 @@
 
 **Bilingual Blazor WebAssembly documentation and showcase site for `llm-tuner`.**
 
-[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-00e5ff)](llm-tuner-web-site.csproj) [![Blazor WebAssembly](https://img.shields.io/badge/Blazor-WebAssembly-0f1722)](llm-tuner-web-site.csproj) [![Docs: v0.6.0](https://img.shields.io/badge/Docs-v0.6.0-00e5ff)](Layout/MainLayout.razor) [![License: MIT](https://img.shields.io/badge/License-MIT-0f1722)](LICENSE)
+[![.NET 10.0](https://img.shields.io/badge/.NET-10.0-00e5ff)](llm-tuner-web-site.csproj) [![Blazor WebAssembly](https://img.shields.io/badge/Blazor-WebAssembly-0f1722)](llm-tuner-web-site.csproj) [![Docs: v0.6.1](https://img.shields.io/badge/Docs-v0.6.1-00e5ff)](Layout/MainLayout.razor) [![License: MIT](https://img.shields.io/badge/License-MIT-0f1722)](LICENSE)
 
 [English](README.md) · [Español](README.es.md)
 
 </div>
 
-`llm-tuner-web-site` is the static documentation and showcase web application for the [`llm-tuner`](https://github.com/ronald32acunadev/llmtuner) CLI and desktop app (currently documenting `v0.6.0`). It gives local-LLM users a fast, zero-backend reference with live English/Spanish switching, an interactive CLI command builder, a load-profile comparator, a remote server setup guide, and screen-by-screen CLI and desktop showcases deployed to Firebase Hosting.
+`llm-tuner-web-site` is the static documentation and showcase web application for the [`llm-tuner`](https://github.com/ronald32acunadev/llmtuner) CLI and desktop app (currently documenting `v0.6.1`). It gives local-LLM users a fast, zero-backend reference with live English/Spanish switching, an interactive CLI command builder, a load-profile comparator, a remote server setup guide, and screen-by-screen CLI and desktop showcases deployed to Firebase Hosting.
 
 ## Table of Contents
 
@@ -64,7 +64,7 @@ llm-tuner-web-site/
 ├── .firebaserc                        # Default Firebase project alias (llm-tuner-b9184)
 ├── LICENSE                            # MIT license
 ├── Layout/
-│   └── MainLayout.razor               # Persistent navbar (v0.6.0 pill, EN/ES toggle) and footer
+│   └── MainLayout.razor               # Persistent navbar (v0.6.1 pill, EN/ES toggle) and footer
 ├── Models/
 │   └── SiteModels.cs                  # Data models for commands, profiles, modes, and doc sections
 ├── Pages/
@@ -95,7 +95,7 @@ llm-tuner-web-site/
     ├── icon.png                       # App logo and favicon (512x512 PNG)
     ├── css/                           # Design tokens (site.css) and component styles (app.css)
     ├── js/site.js                     # window.llmTuner browser interop helpers
-    └── screenshots/                   # 13 real CLI (7) and desktop (6) screenshots
+    └── screenshots/                   # 15 real CLI (8) and desktop (7) screenshots
 ```
 
 ## Prerequisites
@@ -134,8 +134,8 @@ dotnet watch --launch-profile http
 | :--- | :--- | :--- |
 | `/`, `/overview` | [`Pages/Home.razor`](Pages/Home.razor) | Hero, install tabs (`npm`, `npx`, `git clone`), benchmark telemetry cards, and module directory |
 | `/what` | [`Pages/WhatIsIt.razor`](Pages/WhatIsIt.razor) | Ten technical pillars covering deterministic tuning, multi-GPU topology, MCP integration, and remote server mode |
-| `/showcase` | [`Pages/Showcase.razor`](Pages/Showcase.razor) | Screen-by-screen walkthrough featuring 13 real screenshots (7 CLI, 6 desktop) from `wwwroot/screenshots/` |
-| `/commands` | [`Pages/Commands.razor`](Pages/Commands.razor) | Full CLI slash-command reference (`/load`, `/chat`, `/mcp`, `/presets`, `/serve`, `/settings`, `/help`), desktop flows, Remote Server Guide, and interactive Command Builder |
+| `/showcase` | [`Pages/Showcase.razor`](Pages/Showcase.razor) | Screen-by-screen walkthrough featuring 15 real screenshots (8 CLI, 7 desktop) from `wwwroot/screenshots/` |
+| `/commands` | [`Pages/Commands.razor`](Pages/Commands.razor) | Full CLI slash-command reference (`/load`, `/ps`, `/unload`, `/engines`, `/chat`, `/mcp`, `/presets`, `/serve`, `/settings`, `/help`), desktop flows and engine management, Remote Server Guide, and interactive Command Builder |
 | `/profiles` | [`Pages/Profiles.razor`](Pages/Profiles.razor) | Deep dive into `speed`, `balanced`, and `quality` profiles with the side-by-side `ProfileComparator` |
 | `/architecture` | [`Pages/Architecture.razor`](Pages/Architecture.razor) | Per-OS config/preset paths (`LLM_TUNER_CONFIG_DIR`), GGUF/VRAM accounting, PCIe topology, hardware fingerprinting, and remote server security |
 | `/not-found` | [`Pages/NotFound.razor`](Pages/NotFound.razor) | Fallback page rendered by [`App.razor`](App.razor) for unknown routes |

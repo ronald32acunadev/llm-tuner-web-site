@@ -17,15 +17,17 @@ node .agents/skills/sync-llmtuner/scripts/capture.mjs \
 - Stages all captures in a temp directory and publishes into `--out` via copy-and-rename only when every capture succeeds; any failure exits non-zero without touching existing PNGs.
 - Requirements: Node 22+, installed dependencies in `../../DeskTop/llmtuner/node_modules` (run `npm install` there if missing, otherwise the desktop server exits with `ERR_MODULE_NOT_FOUND`), Chrome or Chromium (`CHROME_BIN` overrides auto-detection), and `script` (`util-linux`).
 
-## Auto-Regenerated Screenshots (5 files)
+## Auto-Regenerated Screenshots (7 files)
 
 | File in `wwwroot/screenshots/` | Showcase Section ID | Content |
 | --- | --- | --- |
-| `01-engine-selection.png` | `desktop-engine` | Desktop engine selection screen with "Add as MCP" buttons |
+| `01-engine-selection.png` | `desktop-engine` | Desktop engine selection screen with rail tabs (`Tuner`, `Ollama`, `LM Studio`) and "Add as MCP" buttons |
 | `06-mcp-modal.png` | `desktop-mcp` | Desktop "Add as MCP Server" modal |
+| `07-engine-management.png` | `desktop-engines` | Desktop Engine Management dashboard (active VRAM, installed models, storage path) |
 | `cli-01-menu.png` | `cli-menu` | CLI interactive slash command menu (`llm-tuner`) |
 | `cli-05-help.png` | `cli-help` | CLI help output (`llm-tuner --help`) |
 | `cli-06-mcp.png` | `cli-mcp` | First step of `llm-tuner /mcp` |
+| `cli-07-engines.png` | `cli-engines` | CLI engine status and storage path output (`llm-tuner /engines`) |
 
 ## Manual-Capture Screenshots (8 files)
 

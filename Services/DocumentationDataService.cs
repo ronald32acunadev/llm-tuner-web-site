@@ -33,6 +33,30 @@ public class DocumentationDataService
             },
             new()
             {
+                Flag = "/ps",
+                Category = "Commands",
+                DefaultValue = "All engines",
+                Description = isEs ? "Muestra los modelos cargados actualmente en memoria (VRAM), su cuantización y expiración (TTL) en los motores activos. Acepta --engine y --json." : "Lists models currently loaded in memory (VRAM), quantization, and expiration TTL across running engines. Supports --engine and --json.",
+                Example = "llm-tuner /ps"
+            },
+            new()
+            {
+                Flag = "/unload [model]",
+                Category = "Commands",
+                DefaultValue = "Interactive",
+                Description = isEs ? "Expulsa un modelo cargado de la memoria para liberar VRAM. Sin nombre de modelo, abre un selector interactivo con los modelos activos." : "Ejects a loaded model from memory to free VRAM. Without a model argument, opens an interactive selector of active models.",
+                Example = "llm-tuner /unload qwen2.5-coder:14b --engine ollama"
+            },
+            new()
+            {
+                Flag = "/engines",
+                Category = "Commands",
+                DefaultValue = "Interactive",
+                Description = isEs ? "Inspecciona el estado, versión, URL de API y ruta de almacenamiento de los motores; lista modelos descargados o cambia el directorio de modelos con --path." : "Inspects engine status, version, API URL, and model storage paths; lists downloaded models or changes the storage directory with --path.",
+                Example = "llm-tuner /engines --engine ollama --path /mnt/models/ollama"
+            },
+            new()
+            {
                 Flag = "/chat",
                 Category = "Commands",
                 DefaultValue = "Interactive",
@@ -148,7 +172,7 @@ public class DocumentationDataService
                 Flag = "--json",
                 Category = "Output",
                 DefaultValue = "false",
-                Description = isEs ? "Emite la salida final y el plan de carga en formato JSON estructurado para scripts o integraciones CI." : "Emits final benchmark results and load plan in structured JSON format for scripting and CI.",
+                Description = isEs ? "Emite la salida final y el plan de carga en formato JSON estructurado para scripts o integraciones CI. Aplica a /load, /ps, /engines, /chat y nunca pide contraseña de sudo." : "Emits final benchmark results and load plan in structured JSON format for scripting and CI. Applies to /load, /ps, /engines, /chat and never asks for a sudo password.",
                 Example = "llm-tuner --json"
             },
             new()
@@ -158,6 +182,14 @@ public class DocumentationDataService
                 DefaultValue = "false",
                 Description = isEs ? "Con /chat: envía un mensaje y sale. Sin una terminal también necesita --engine y --model." : "With /chat: sends one message and exits. Without a terminal it also needs --engine and --model.",
                 Example = "llm-tuner /chat --engine ollama --model qwen2.5-coder:14b --prompt \"Hello\""
+            },
+            new()
+            {
+                Flag = "--path <dir>",
+                Category = "Engine",
+                DefaultValue = "-",
+                Description = isEs ? "Con /engines: define el directorio de almacenamiento de modelos (usa ollama por defecto si omites --engine). En Linux con Ollama admite elevación interactiva con sudo y reinicio del servicio." : "With /engines: sets the model storage directory (defaults to ollama when --engine is omitted). On Linux for Ollama, supports interactive sudo elevation and service restart.",
+                Example = "llm-tuner /engines --engine ollama --path /mnt/models/ollama"
             },
             new()
             {
@@ -244,7 +276,7 @@ public class DocumentationDataService
                 Flag = "--version / -v",
                 Category = "General",
                 DefaultValue = "false",
-                Description = isEs ? "Imprime la versión instalada de llm-tuner y sale (ej: 0.6.0)." : "Prints the installed version of llm-tuner and exits (e.g., 0.6.0).",
+                Description = isEs ? "Imprime la versión instalada de llm-tuner y sale (ej: 0.6.1)." : "Prints the installed version of llm-tuner and exits (e.g., 0.6.1).",
                 Example = "llm-tuner --version"
             }
         };
@@ -335,6 +367,76 @@ public class DocumentationDataService
                     new() { Flag = "--profile <speed|balanced|quality>", Description = isEs ? "Qué optimizar." : "What to optimize for.", DefaultValue = "balanced" },
                     new() { Flag = "--force", Description = isEs ? "Vuelve a medir aunque exista un preset." : "Measures again even if a preset exists." },
                     new() { Flag = "--candidates <n>", Description = isEs ? "Configuraciones a probar al medir; debe ser un número entero positivo." : "Configurations to test when measuring; must be a positive whole number.", DefaultValue = "3" }
+                }
+            },
+            new()
+            {
+                Id = "cli-ps",
+                Group = "cli",
+                Title = "/ps",
+                Paragraphs =
+                {
+                    isEs
+                        ? "Lista los modelos cargados actualmente en memoria (VRAM) en los motores activos, mostrando motor, nombre del modelo, VRAM usada, cuantización y expiración / TTL."
+                        : "Lists models currently loaded in memory (VRAM) across running engines, showing engine, model name, VRAM used, quantization, and expiration TTL."
+                },
+                Examples =
+                {
+                    new() { Caption = isEs ? "Ver modelos activos:" : "View active models:", Code = "llm-tuner /ps" },
+                    new() { Caption = isEs ? "Filtrar por motor o emitir JSON:" : "Filter by engine or output JSON:", Code = "llm-tuner /ps --engine ollama --json" }
+                },
+                Options =
+                {
+                    new() { Flag = "--engine <lmstudio|ollama>", Description = isEs ? "Consulta solo el motor elegido." : "Checks only the selected engine." },
+                    new() { Flag = "--json", Description = isEs ? "Devuelve los modelos activos en JSON." : "Outputs active models as JSON." }
+                }
+            },
+            new()
+            {
+                Id = "cli-unload",
+                Group = "cli",
+                Title = "/unload [model]",
+                Paragraphs =
+                {
+                    isEs
+                        ? "Expulsa un modelo cargado de la memoria para liberar VRAM. Pasa el nombre del modelo directamente u omítelo para elegirlo desde la lista interactiva de modelos activos."
+                        : "Ejects a loaded model from memory to free VRAM. Pass the model name directly or omit it to pick from currently loaded models interactively."
+                },
+                Examples =
+                {
+                    new() { Caption = isEs ? "Elegir modelo interactivamente:" : "Pick a model interactively:", Code = "llm-tuner /unload" },
+                    new() { Caption = isEs ? "Expulsar un modelo específico directamente:" : "Unload a specific model directly:", Code = "llm-tuner /unload qwen2.5-coder:14b --engine ollama" }
+                },
+                Options =
+                {
+                    new() { Flag = "--engine <lmstudio|ollama>", Description = isEs ? "Apunta a un motor específico al expulsar por nombre." : "Targets a specific engine when unloading by name." }
+                }
+            },
+            new()
+            {
+                Id = "cli-engines",
+                Group = "cli",
+                Title = "/engines",
+                Paragraphs =
+                {
+                    isEs
+                        ? "Inspecciona los motores instalados (estado, versión, URL de API y directorio de almacenamiento de modelos). Desde el menú interactivo permite ver el estado, listar modelos descargados en disco o cambiar el directorio de modelos."
+                        : "Inspects installed engines (status, version, API URL, and model storage directory). From the interactive menu it can inspect status, list downloaded models on disk, or change an engine's storage directory.",
+                    isEs
+                        ? "Con --path actualiza el directorio directamente (LM Studio guarda downloadsFolder en settings.json; Ollama en Linux escribe /etc/systemd/system/ollama.service.d/models.conf y puede pedir contraseña de sudo de forma interactiva para ajustar permisos, recargar systemd y reiniciar Ollama). En modo --json o no interactivo nunca pide contraseña e imprime el comando manual con sudo."
+                        : "With --path, updates the storage directory directly (LM Studio writes downloadsFolder in settings.json; Ollama on Linux writes /etc/systemd/system/ollama.service.d/models.conf and can prompt interactively for sudo to adjust ownership, reload systemd, and restart Ollama). In --json or non-interactive mode it never prompts for a password and prints the manual sudo command instead."
+                },
+                Examples =
+                {
+                    new() { Caption = isEs ? "Ver motores instalados:" : "View installed engines:", Code = "llm-tuner /engines" },
+                    new() { Caption = isEs ? "Cambiar el directorio de modelos de Ollama:" : "Change Ollama model storage directory:", Code = "llm-tuner /engines --engine ollama --path /mnt/models/ollama" },
+                    new() { Caption = isEs ? "Inspeccionar el estado de los motores en JSON:" : "Inspect engine status as JSON:", Code = "llm-tuner /engines --json" }
+                },
+                Options =
+                {
+                    new() { Flag = "--engine <lmstudio|ollama>", Description = isEs ? "Motor a inspeccionar o configurar (usa ollama por defecto cuando pasas --path)." : "Engine to inspect or configure (defaults to ollama when --path is passed)." },
+                    new() { Flag = "--path <dir>", Description = isEs ? "Define el directorio de almacenamiento de modelos." : "Sets the model storage directory." },
+                    new() { Flag = "--json", Description = isEs ? "Imprime el resumen de motores o el resultado del cambio de ruta en JSON." : "Prints engine summaries or storage update results as JSON." }
                 }
             },
             new()
@@ -554,8 +656,8 @@ public class DocumentationDataService
                 Paragraphs =
                 {
                     isEs
-                        ? "La app de escritorio guía los mismos pasos que /load: motor, modelo y contexto, y carga. La barra lateral muestra tu CPU, la RAM y cada GPU con su VRAM y enlace PCIe. Ofrece las mismas capacidades que la CLI."
-                        : "The desktop app walks through the same steps as /load: engine, model and context, and load. The side rail shows your CPU, RAM, and each GPU with its VRAM and PCIe link. It offers the same capabilities as the CLI.",
+                        ? "La app de escritorio abre con tres pestañas principales en la barra lateral: \"Tuner\", \"Ollama\" y \"LM Studio\". En \"Tuner\" guía los mismos pasos que /load: motor, modelo y contexto, y carga. La barra lateral muestra tu CPU, la RAM y cada GPU con su VRAM y enlace PCIe. Ofrece las mismas capacidades que la CLI."
+                        : "The desktop app opens with three top-level rail tabs: \"Tuner\", \"Ollama\", and \"LM Studio\". Under \"Tuner\", it walks through the same steps as /load: engine, model and context, and load. The side rail shows your CPU, RAM, and each GPU with its VRAM and PCIe link. It offers the same capabilities as the CLI.",
                     isEs
                         ? "La primera vez descarga el runtime de Electron, así que necesita conexión. Si no arranca, la CLI funciona sin él. En Linux también registra un acceso directo en ~/.local/share/applications/llm-tuner.desktop."
                         : "The first launch downloads the Electron runtime, so it needs a network connection. If it cannot start, the CLI works without it. On Linux it also registers a launcher at ~/.local/share/applications/llm-tuner.desktop."
@@ -648,6 +750,24 @@ public class DocumentationDataService
             },
             new()
             {
+                Id = "desktop-engines",
+                Group = "desktop",
+                Title = isEs ? "Gestión de motores" : "Engine management",
+                Paragraphs =
+                {
+                    isEs
+                        ? "Las pestañas \"Ollama\" y \"LM Studio\" en la barra lateral abren paneles dedicados por motor que muestran el estado (\"En ejecución\" o \"Detenido\"), la versión, la URL de API y el botón \"Actualizar\". El sondeo en segundo plano actualiza cada 5 segundos en sitio sin reiniciar el filtro, la edición de ruta ni un formulario de sudo abierto."
+                        : "The \"Ollama\" and \"LM Studio\" tabs in the side rail open dedicated engine dashboards showing status (\"Running\" or \"Stopped\"), version, API URL, and a \"Refresh\" button. Background polling refreshes every 5 seconds in place without resetting your filter input, storage path edits, or an open sudo prompt.",
+                    isEs
+                        ? "\"Modelos cargados en memoria\" lista los modelos activos con VRAM pico, detalles, Expiración / TTL y el botón \"Expulsar\". \"Modelos instalados en disco\" permite filtrar (\"Filtrar modelos…\"), identificar modelos optimizados con la etiqueta \"Preset ajustado\" y usar \"Carga rápida\" (reutilizando el preset guardado o cargando con ajustes por defecto), \"Optimizar en Tuner\" o \"Eliminar\"."
+                        : "\"Models Loaded in Memory\" lists active models with Peak VRAM, details, Expires / TTL, and an \"Unload\" button. \"Installed Models on Disk\" lets you filter models (\"Filter models…\"), spot tuned models with the \"Tuned preset\" badge, and run \"Quick Load\" (reusing a saved preset or loading with defaults), \"Tune in Tuner\", or \"Delete\".",
+                    isEs
+                        ? "\"Ruta de almacenamiento de modelos\" muestra y actualiza dónde se guardan los modelos con \"Guardar ruta\". Para Ollama en Linux, si se requieren permisos de administrador, el panel muestra un formulario de contraseña sudo (\"Aplicar y reiniciar servicio\") para escribir la configuración de systemd y reiniciar Ollama, o muestra el comando manual con sudo. Con un servidor remoto activo, eliminar modelos y editar la ruta de almacenamiento están deshabilitados."
+                        : "\"Model Storage Directory\" shows and updates where models live via \"Save Path\". For Ollama on Linux, if administrator permissions are required, the panel presents a sudo password prompt (\"Apply and Restart Service\") to write the systemd override and restart Ollama, or displays the manual sudo command. On an active remote server, deleting models and editing storage paths are disabled."
+                }
+            },
+            new()
+            {
                 Id = "desktop-mcp",
                 Group = "desktop",
                 Title = isEs ? "Agregar como MCP" : "Add as MCP",
@@ -690,8 +810,8 @@ public class DocumentationDataService
                         ? "En Configuración → Servidores, \"Agregar servidor\" pide un nombre, la URL del servidor (por ejemplo http://192.168.1.100:7860) y el token. \"Probar conexión\" lo verifica antes de guardarlo. Guardarlo no lo activa: elígelo en la lista para usarlo."
                         : "Under Settings → Servers, \"Add Server\" asks for a name, the server URL (for example http://192.168.1.100:7860), and the token. \"Test Connection\" checks it before you save it. Saving does not activate it: choose it in the list to use it.",
                     isEs
-                        ? "Al elegir un servidor en la lista, el hardware, los modelos, los presets, la carga y el chat pasan a ese servidor; la configuración de la app, las actualizaciones y la de los agentes siguen siendo locales. Con un servidor activo, \"Probar conexión\" lo verifica y \"Eliminar\" lo borra de la lista después de confirmar."
-                        : "Picking a server in the list switches hardware, models, presets, loading, and chat to that server; app settings, updates, and agent configuration stay local. With a server active, \"Test connection\" checks it and \"Remove\" deletes it from the list after you confirm.",
+                        ? "Al elegir un servidor en la lista, el hardware, los modelos, los presets, la carga, el chat, el estado de los motores, la VRAM, la carga rápida y la expulsión pasan a ese servidor; la configuración de la app, las actualizaciones y la de los agentes siguen siendo locales. Con un servidor activo, \"Probar conexión\" lo verifica y \"Eliminar\" lo borra de la lista después de confirmar. Eliminar modelos y editar la ruta de almacenamiento también están bloqueados en remoto (solo en la PC servidor local)."
+                        : "Picking a server in the list switches hardware, models, presets, loading, chat, engine status, VRAM, quick load, and unload to that server; app settings, updates, and agent configuration stay local. With a server active, \"Test connection\" checks it and \"Remove\" deletes it from the list after you confirm. Deleting models and editing storage paths are also blocked remotely (local server PC only).",
                     isEs
                         ? "Para levantar el servidor y conectarte paso a paso, mira el grupo Servidor remoto."
                         : "For step-by-step server setup and connection, see the Remote server group."
@@ -708,8 +828,8 @@ public class DocumentationDataService
                         ? "Una PC con GPU (el servidor) comparte su equipo con /serve o con \"Compartir este equipo\" en la app de escritorio. Otra computadora (el cliente) lo controla por la red local con la app de escritorio o la CLI."
                         : "A GPU PC (the server) shares itself with /serve or with \"Share this computer\" in the desktop app. Another computer (the client) controls it over the local network with the desktop app or the CLI.",
                     isEs
-                        ? "Con un servidor remoto activo, el hardware, los modelos, los presets, la carga y el chat pasan a ese servidor. La configuración de la app, las actualizaciones y la configuración MCP de los agentes siguen siendo del cliente. Instalar motores y descargar modelos solo se puede hacer en la PC servidor."
-                        : "With a remote server active, hardware, models, presets, loading, and chat move to that server. App settings, updates, and the agents' MCP configuration stay on the client. Installing engines and downloading models can only be done on the server PC itself.",
+                        ? "Con un servidor remoto activo, el hardware, los modelos, los presets, la carga, el chat, el estado de los motores, la VRAM, la carga rápida y la expulsión pasan a ese servidor. La configuración de la app, las actualizaciones y la configuración MCP de los agentes siguen siendo del cliente. Instalar motores, descargar modelos, eliminar modelos y editar la ruta de almacenamiento solo se puede hacer en la PC servidor local."
+                        : "With a remote server active, hardware, models, presets, loading, chat, engine status, VRAM, quick load, and unload move to that server. App settings, updates, and the agents' MCP configuration stay on the client. Installing engines, downloading models, deleting models, and editing storage paths can only be done on the local server PC.",
                     isEs
                         ? "El servidor usa HTTP: el token autentica pero no cifra el tráfico. Úsalo solo en una red local de confianza, nunca expuesto a internet. Los equipos guardados aceptan URL HTTP o HTTPS; prefiere HTTPS en redes no confiables."
                         : "The server uses HTTP: the token authenticates but does not encrypt traffic. Use it only on a trusted local network, never exposed to the internet. Saved computers accept HTTP or HTTPS URLs; prefer HTTPS on untrusted networks."
@@ -832,7 +952,7 @@ public class DocumentationDataService
                     new()
                     {
                         Flag = isEs ? "Prohibido: esta operación no se puede ejecutar de forma remota." : "Forbidden: this operation cannot be performed remotely.",
-                        Description = isEs ? "Instalar motores y descargar modelos no está permitido en remoto. Hazlo directamente en la PC servidor." : "Installing engines and downloading models is not allowed remotely. Do it directly on the server PC."
+                        Description = isEs ? "Instalar motores, descargar modelos, eliminar modelos y cambiar la ruta de almacenamiento de los motores no está permitido en remoto. Hazlo directamente en la PC servidor." : "Installing engines, downloading models, deleting models, and changing engine storage paths is not allowed remotely. Do it directly on the server PC."
                     },
                     new()
                     {
@@ -877,8 +997,8 @@ public class DocumentationDataService
                 Paragraphs =
                 {
                     isEs
-                        ? "Sin argumentos, llm-tuner abre un menú persistente con /load, /chat, /mcp, /presets, /serve, /settings, /help y /exit. Cada comando también se puede ejecutar directo, por ejemplo llm-tuner /load."
-                        : "Without arguments, llm-tuner opens a persistent menu with /load, /chat, /mcp, /presets, /serve, /settings, /help, and /exit. Every command can also be run directly, for example llm-tuner /load."
+                        ? "Sin argumentos, llm-tuner abre un menú persistente con /load, /ps, /unload, /engines, /chat, /mcp, /presets, /serve, /settings, /help y /exit. Cada comando también se puede ejecutar directo, por ejemplo llm-tuner /load."
+                        : "Without arguments, llm-tuner opens a persistent menu with /load, /ps, /unload, /engines, /chat, /mcp, /presets, /serve, /settings, /help, and /exit. Every command can also be run directly, for example llm-tuner /load."
                 },
                 Examples = { new() { Code = "llm-tuner" } },
                 ImagePath = "screenshots/cli-01-menu.png",
@@ -913,6 +1033,21 @@ public class DocumentationDataService
                 Examples = { new() { Code = "llm-tuner --engine lmstudio --model qwen/qwen3-coder-30b --ctx 32768 --profile balanced --yes" } },
                 ImagePath = "screenshots/cli-02-headless.png",
                 ImageAlt = isEs ? "Carga no interactiva en la terminal" : "Non-interactive load in the terminal"
+            },
+            new()
+            {
+                Id = "cli-engines",
+                Group = "cli",
+                Title = isEs ? "Gestión de motores (/engines)" : "Engine management (/engines)",
+                Paragraphs =
+                {
+                    isEs
+                        ? "Muestra el estado de cada motor (LM Studio y Ollama), su versión, URL de API y ruta de almacenamiento de modelos. Con --path actualiza el directorio directamente, incluyendo elevación interactiva con sudo y reinicio automático del servicio Ollama en Linux."
+                        : "Shows each engine's status (LM Studio and Ollama), version, API URL, and model storage directory. With --path it updates the directory directly, including interactive sudo elevation and automatic Ollama service restart on Linux."
+                },
+                Examples = { new() { Code = "llm-tuner /engines" } },
+                ImagePath = "screenshots/cli-07-engines.png",
+                ImageAlt = isEs ? "Salida de llm-tuner /engines en la terminal" : "llm-tuner /engines output in the terminal"
             },
             new()
             {
@@ -967,8 +1102,8 @@ public class DocumentationDataService
                 Paragraphs =
                 {
                     isEs
-                        ? "Lista de comandos y referencia de banderas: perfiles de carga, candidatos a medir (--candidates), ejecución en seco (--dry-run), un solo mensaje con /chat (--prompt), salida JSON y --force, además de notas sobre los equipos guardados, el inicio automático del servidor y la autorización del servicio de Ollama."
-                        : "Command list and flag reference: load profiles, candidates to measure (--candidates), dry runs (--dry-run), a single /chat message (--prompt), JSON output, and --force, plus notes on saved computers, automatic server startup, and Ollama service authorization."
+                        ? "Lista de comandos y referencia de banderas: perfiles de carga, candidatos a medir (--candidates), ejecución en seco (--dry-run), un solo mensaje con /chat (--prompt), salida JSON y --force, además de /ps, /unload, /engines y --path, y notas sobre los equipos guardados, el inicio automático del servidor y la autorización del servicio de Ollama."
+                        : "Command list and flag reference: load profiles, candidates to measure (--candidates), dry runs (--dry-run), a single /chat message (--prompt), JSON output, and --force, plus /ps, /unload, /engines, and --path, and notes on saved computers, automatic server startup, and Ollama service authorization."
                 },
                 Examples = { new() { Code = "llm-tuner --help" } },
                 ImagePath = "screenshots/cli-05-help.png",
@@ -982,8 +1117,8 @@ public class DocumentationDataService
                 Paragraphs =
                 {
                     isEs
-                        ? "La app detecta el CPU (Ryzen 7 5800X), la RAM (60.7 GB) y las dos GPUs (2x RTX 5070 de 12 GB) con su enlace PCIe. Aquí recomienda LM Studio porque es el único instalado; con varias GPUs también lo recomienda, porque permite fijar el orden de las GPU y el tipo de KV por modelo. Cada motor ofrece el botón \"Agregar como MCP\"."
-                        : "The app detects the CPU (Ryzen 7 5800X), RAM (60.7 GB), and both GPUs (2x RTX 5070 12 GB) with their PCIe link. Here it recommends LM Studio because it is the only one installed; with several GPUs it also recommends it, because it lets you set the GPU order and the KV type per model. Every engine offers an \"Add as MCP\" button."
+                        ? "La app detecta el CPU (Ryzen 7 5800X), la RAM (76.5 GB) y las dos GPUs (2x RTX 5070 de 12 GB) con su enlace PCIe. Con LM Studio y Ollama instalados, recomienda LM Studio porque con varias GPUs permite fijar el orden de las GPU y el tipo de KV por modelo. Cada motor ofrece el botón \"Agregar como MCP\", y la barra lateral incluye las pestañas \"Tuner\", \"Ollama\" y \"LM Studio\"."
+                        : "The app detects the CPU (Ryzen 7 5800X), RAM (76.5 GB), and both GPUs (2x RTX 5070 12 GB) with their PCIe link. With both LM Studio and Ollama installed, it recommends LM Studio because with multiple GPUs it lets you set the GPU order and KV type per model. Every engine offers an \"Add as MCP\" button, and the side rail includes the \"Tuner\", \"Ollama\", and \"LM Studio\" tabs."
                 },
                 Examples = { new() { Code = "llm-tuner-desktop" } },
                 ImagePath = "screenshots/01-engine-selection.png",
@@ -997,8 +1132,8 @@ public class DocumentationDataService
                 Paragraphs =
                 {
                     isEs
-                        ? "Qwen3 Coder 30B (MoE 8/128, 48 capas, Q4_K_M) con contexto de 32K y el perfil balanced. La app encuentra el preset guardado para este hardware, medido antes en 177.1 t/s. Desde la versión 0.6.0 esta pantalla también tiene el botón \"Presets guardados\", \"Configuraciones a medir\" y la opción de prueba (dry run), que esta captura todavía no muestra."
-                        : "Qwen3 Coder 30B (MoE 8/128, 48 layers, Q4_K_M) with a 32K context and the balanced profile. The app finds the preset saved for this hardware, previously measured at 177.1 t/s. Since version 0.6.0 this screen also has the \"Saved presets\" button, \"Configurations to measure\", and the dry run option, which this screenshot does not show yet."
+                        ? "Qwen3 Coder 30B (MoE 8/128, 48 capas, Q4_K_M) con contexto de 32K y el perfil balanced. La app encuentra el preset guardado para este hardware, medido antes en 177.1 t/s. Desde la versión 0.6.0 esta pantalla también tiene el botón \"Presets guardados\", \"Configuraciones a medir\" y la opción de prueba (dry run), que esta captura todavía no muestra. Desde la versión 0.6.1 la barra lateral también incluye las pestañas \"Tuner\", \"Ollama\" y \"LM Studio\", que esta captura todavía no muestra."
+                        : "Qwen3 Coder 30B (MoE 8/128, 48 layers, Q4_K_M) with a 32K context and the balanced profile. The app finds the preset saved for this hardware, previously measured at 177.1 t/s. Since version 0.6.0 this screen also has the \"Saved presets\" button, \"Configurations to measure\", and the dry run option, which this screenshot does not show yet. Since version 0.6.1 the side rail also includes the \"Tuner\", \"Ollama\", and \"LM Studio\" tabs, which this screenshot does not show yet."
                 },
                 ImagePath = "screenshots/02-model-selection.png",
                 ImageAlt = isEs ? "Selección de modelo, contexto y perfil" : "Model, context, and profile selection"
@@ -1039,8 +1174,8 @@ public class DocumentationDataService
                 Paragraphs =
                 {
                     isEs
-                        ? "Panel lateral para cambiar el idioma (English / Español) y el tema (oscuro, claro o del sistema), guardados en ~/.config/llm-tuner/settings.json. Desde la versión 0.5.0 también incluye los servidores remotos y la configuración del servidor local, y desde la 0.6.0 \"Compartir este equipo\"; esta captura todavía no los muestra."
-                        : "Side panel to change the language (English / Spanish) and the theme (dark, light, or system), saved in ~/.config/llm-tuner/settings.json. Since version 0.5.0 it also includes remote servers and local server settings, and since 0.6.0 \"Share this computer\"; this screenshot does not show them yet."
+                        ? "Panel lateral para cambiar el idioma (English / Español) y el tema (oscuro, claro o del sistema), guardados en ~/.config/llm-tuner/settings.json. Desde la versión 0.5.0 también incluye los servidores remotos y la configuración del servidor local, y desde la 0.6.0 \"Compartir este equipo\"; esta captura todavía no los muestra. Desde la 0.6.1 la barra lateral también incluye las pestañas \"Tuner\", \"Ollama\" y \"LM Studio\" (todavía no se muestran en esta captura manual)."
+                        : "Side panel to change the language (English / Spanish) and the theme (dark, light, or system), saved in ~/.config/llm-tuner/settings.json. Since version 0.5.0 it also includes remote servers and local server settings, and since 0.6.0 \"Share this computer\"; this screenshot does not show them yet. Since 0.6.1 the side rail also includes the \"Tuner\", \"Ollama\", and \"LM Studio\" tabs (not shown in this manual capture yet)."
                 },
                 ImagePath = "screenshots/05-settings-drawer.png",
                 ImageAlt = isEs ? "Panel de configuración de la app de escritorio" : "Desktop app settings panel"
@@ -1058,6 +1193,21 @@ public class DocumentationDataService
                 },
                 ImagePath = "screenshots/06-mcp-modal.png",
                 ImageAlt = isEs ? "Ventana para agregar un motor como servidor MCP" : "Dialog to add an engine as an MCP server"
+            },
+            new()
+            {
+                Id = "desktop-engines",
+                Group = "desktop",
+                Title = isEs ? "Panel de gestión de motores" : "Engine management dashboard",
+                Paragraphs =
+                {
+                    isEs
+                        ? "Las pestañas \"Ollama\" y \"LM Studio\" de la barra lateral muestran el estado del motor, los \"Modelos cargados en memoria\" con botón \"Expulsar\", los \"Modelos instalados en disco\" filtrables con acciones de \"Carga rápida\", \"Optimizar en Tuner\" y \"Eliminar\", y la \"Ruta de almacenamiento de modelos\" con soporte interactivo de sudo en Linux."
+                        : "The \"Ollama\" and \"LM Studio\" rail tabs show engine status, \"Models Loaded in Memory\" with an \"Unload\" action, filterable \"Installed Models on Disk\" with \"Quick Load\", \"Tune in Tuner\", and \"Delete\" actions, and \"Model Storage Directory\" with interactive Linux sudo elevation."
+                },
+                Examples = { new() { Code = "llm-tuner-desktop" } },
+                ImagePath = "screenshots/07-engine-management.png",
+                ImageAlt = isEs ? "Panel de gestión de motores en la app de escritorio" : "Engine management dashboard in the desktop app"
             }
         };
     }
